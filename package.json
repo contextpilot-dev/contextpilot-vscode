@@ -1,6 +1,6 @@
 {
-  "name": "contextpilot",
-  "displayName": "ContextPilot",
+  "name": "contextpilot-ai",
+  "displayName": "ContextPilot - AI Context Manager",
   "description": "Make every AI tool understand your codebase",
   "version": "0.1.0",
   "publisher": "contextpilot-dev",
