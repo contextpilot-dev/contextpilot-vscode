@@ -1,0 +1,152 @@
+{
+  "name": "contextpilot",
+  "displayName": "ContextPilot",
+  "description": "Make every AI tool understand your codebase",
+  "version": "0.1.0",
+  "publisher": "contextpilot-dev",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/contextpilot-dev/contextpilot-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "ai",
+    "context",
+    "cursor",
+    "claude",
+    "copilot",
+    "cursorrules",
+    "claude-md",
+    "ai-coding"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/go.mod",
+    "workspaceContains:**/pyproject.toml",
+    "workspaceContains:**/Cargo.toml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "contextpilot.init",
+        "title": "ContextPilot: Initialize Context Files",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "contextpilot.sync",
+        "title": "ContextPilot: Sync Context Files",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "contextpilot.decision",
+        "title": "ContextPilot: Log Decision",
+        "icon": "$(note)"
+      },
+      {
+        "command": "contextpilot.score",
+        "title": "ContextPilot: Check Context Score",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "contextpilot.save",
+        "title": "ContextPilot: Save Session",
+        "icon": "$(save)"
+      },
+      {
+        "command": "contextpilot.resume",
+        "title": "ContextPilot: Resume Session",
+        "icon": "$(history)"
+      },
+      {
+        "command": "contextpilot.openDashboard",
+        "title": "ContextPilot: Open Dashboard",
+        "icon": "$(dashboard)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "contextpilot",
+          "title": "ContextPilot",
+          "icon": "images/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "contextpilot": [
+        {
+          "id": "contextpilot.status",
+          "name": "Status"
+        },
+        {
+          "id": "contextpilot.decisions",
+          "name": "Decisions"
+        },
+        {
+          "id": "contextpilot.session",
+          "name": "Session"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "contextpilot.sync",
+          "when": "view == contextpilot.status",
+          "group": "navigation"
+        },
+        {
+          "command": "contextpilot.decision",
+          "when": "view == contextpilot.decisions",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ContextPilot",
+      "properties": {
+        "contextpilot.cliPath": {
+          "type": "string",
+          "default": "contextpilot",
+          "description": "Path to the ContextPilot CLI binary"
+        },
+        "contextpilot.autoSync": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically sync context files on save"
+        },
+        "contextpilot.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show ContextPilot status in the status bar"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}
